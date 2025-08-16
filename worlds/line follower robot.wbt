@@ -1,0 +1,290 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/BrushedAluminium.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/vehicles/protos/abstract/GenericTireAppearance.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/DamascusSteel.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/ReflectiveSurface.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.18856470528831681 -0.10710988993620447 -0.9762022451302723 4.100381883417768
+  position 4.363097722289485 -6.152043199317401 1.7770502986725698
+  follow "lfr_main:lfr_mid_ds"
+  followType "None"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 10 10
+  floorAppearance PBRAppearance {
+    roughness 1
+    roughnessMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/textures/parquetry/chequered_parquetry_roughness.jpg"
+      ]
+    }
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/textures/parquetry/chequered_parquetry_normal.jpg"
+      ]
+    }
+    occlusionMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/textures/parquetry/chequered_parquetry_occlusion.jpg"
+      ]
+    }
+  }
+  wallAppearance BrushedAluminium {
+    colorOverride 0.666667 1 0
+  }
+}
+Solid {
+  children [
+    Transform {
+      scale 0.02 0.02 0.02
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+          }
+          geometry Mesh {
+            url [
+              "tinker.obj"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+  name "track"
+}
+Robot {
+  translation 2.34808 -3.23943 0.0682869
+  rotation 5.0580899865666404e-05 -5.247099986064664e-05 -0.9999999973441833 -0.5234053071795861
+  children [
+    DistanceSensor {
+      translation 0.209977 0.000120283 -0.0318575
+      rotation -0.003150062731458229 0.9999901483713038 -0.003127341542837248 1.5696244888825832
+      children [
+        DEF lfr_mid_ds Shape {
+          appearance ReflectiveSurface {
+            emissiveColor 0.356863 0.113725 0
+            colorOverride 0 0 0
+            textureTransform TextureTransform {
+              scale 0.2 0.2
+            }
+          }
+          geometry Box {
+            size 0.02 0.005 0.02
+          }
+        }
+      ]
+      name "lfr_mid_ds"
+      boundingObject USE lfr_mid_ds
+      physics Physics {
+      }
+      lookupTable [
+        0 0 0
+        1 5000 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.209978 -0.0598785 -0.0314811
+      rotation -0.0031500627314579553 0.9999901483713038 -0.00312734154283766 1.5696244888825828
+      children [
+        DEF lfr_right_ds Shape {
+          appearance ReflectiveSurface {
+            emissiveColor 0.356863 0.113725 0
+            colorOverride 0 0 0
+            textureTransform TextureTransform {
+              scale 0.2 0.2
+            }
+          }
+          geometry Box {
+            size 0.02 0.005 0.02
+          }
+        }
+      ]
+      name "lfr_right_ds"
+      boundingObject USE lfr_right_ds
+      physics Physics {
+      }
+      lookupTable [
+        0 0 0
+        1 5000 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.209976 0.0601192 -0.032234
+      rotation -0.003150062731457975 0.9999901483713038 -0.003127341542837503 1.569624488882583
+      children [
+        DEF lfr_left_ds Shape {
+          appearance ReflectiveSurface {
+            emissiveColor 0.356863 0.113725 0
+            colorOverride 0 0 0
+            textureTransform TextureTransform {
+              scale 0.2 0.2
+            }
+          }
+          geometry Box {
+            size 0.02 0.005 0.02
+          }
+        }
+      ]
+      name "lfr_left_ds"
+      boundingObject USE lfr_left_ds
+      physics Physics {
+      }
+      lookupTable [
+        0 0 0
+        1 5000 0
+      ]
+      type "infra-red"
+    }
+    DEF wheel_4 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 173.3870075218361
+        axis 0 1 0
+        anchor -0.12 -0.1 0.000231301
+      }
+      device [
+        RotationalMotor {
+          name "wheel_4"
+        }
+      ]
+      endPoint Solid {
+        translation -0.12 -0.1 0.000231301
+        rotation 0.21338808698398365 -0.6910953590948342 0.6905452403506219 2.72079757056021
+        children [
+          DEF wheel4 Shape {
+            appearance GenericTireAppearance {
+            }
+            geometry Cylinder {
+              height 0.03
+              radius 0.07
+            }
+          }
+        ]
+        name "solid(2)"
+        boundingObject USE wheel4
+        physics DEF phy_wheel4 Physics {
+        }
+      }
+    }
+    DEF wheel_3 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 118.65451775263665
+        axis 0 1 0
+        anchor -0.12 0.1 0.000231301
+      }
+      device [
+        RotationalMotor {
+          name "wheel_3"
+        }
+      ]
+      endPoint Solid {
+        translation -0.12 0.1 0.000231301
+        rotation -0.8808685676705704 0.33484996630370906 -0.3345834224171935 4.586670935092696
+        children [
+          DEF wheel3 Shape {
+            appearance GenericTireAppearance {
+            }
+            geometry Cylinder {
+              height 0.03
+              radius 0.07
+            }
+          }
+        ]
+        name "solid(1)"
+        boundingObject USE wheel3
+        physics DEF phy_wheel3 Physics {
+        }
+      }
+    }
+    DEF wheel_1 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 118.65431969550775
+        axis 0 1 0
+        anchor 0.12 0.1 0.000231301
+      }
+      device [
+        RotationalMotor {
+          name "wheel_1"
+        }
+      ]
+      endPoint Solid {
+        translation 0.12 0.1 0.000231301
+        rotation -0.8808096791677672 0.3349274735480555 -0.3346608679650069 4.586604607994172
+        children [
+          DEF wheel1 Shape {
+            appearance GenericTireAppearance {
+            }
+            geometry Cylinder {
+              height 0.03
+              radius 0.07
+            }
+          }
+        ]
+        name "solid(3)"
+        boundingObject USE wheel1
+        physics DEF phy_wheel1 Physics {
+        }
+      }
+    }
+    DEF wheel_2 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 170.67645055371568
+        axis 0 1 0
+        anchor 0.12 -0.1 0.000231301
+      }
+      device [
+        RotationalMotor {
+          name "wheel_2"
+        }
+      ]
+      endPoint Solid {
+        translation 0.11998576758548844 -0.10000009848124414 0.000237938962681343
+        rotation 0.7804502690127871 0.4422717827427928 -0.44191973002727547 1.815407744510031
+        children [
+          DEF wheel2 Shape {
+            appearance GenericTireAppearance {
+            }
+            geometry Cylinder {
+              height 0.03
+              radius 0.07
+            }
+          }
+        ]
+        name "solid(4)"
+        boundingObject USE wheel2
+        physics DEF phy_wheel2 Physics {
+        }
+      }
+    }
+    DEF lfr_body Shape {
+      appearance DamascusSteel {
+        colorOverride 1 1 0
+      }
+      geometry Box {
+        size 0.4 0.16 0.1
+      }
+    }
+  ]
+  name "lfr_main"
+  boundingObject USE lfr_body
+  physics DEF phy_lfr_body Physics {
+  }
+  controller "lfr_controller"
+  battery [
+    0
+  ]
+}
